@@ -1176,6 +1176,10 @@ animation:scrollLoop 22s linear infinite;
   pointer-events:none;
 }
 
+.friends-track > .friend-copy-clickable {
+  pointer-events:auto;
+}
+
 /* =========================================
 CARD FRIEND
 ========================================= */

@@ -148,6 +148,15 @@ useEffect(() => {
     clone.setAttribute("aria-hidden", "true");
     clone.setAttribute("inert", "");
     clone.classList.add("friend-copy");
+    const friendName = card.querySelector(".friend-info p")?.textContent?.trim().toLowerCase();
+    if (friendName === "dannythacx♥" || friendName === "mariis♥") {
+      clone.removeAttribute("inert");
+      clone.classList.add("friend-copy-clickable");
+      clone.addEventListener("click", (event) => {
+        if (event.target.closest("a, button")) return;
+        card.click();
+      });
+    }
     track.appendChild(clone);
   });
 
@@ -158,7 +167,7 @@ useEffect(() => {
       const style = window.getComputedStyle(card);
       return (
         height +
-        card.getBoundingClientRect().height +
+        card.offsetHeight +
         (parseFloat(style.marginTop) || 0) +
         (parseFloat(style.marginBottom) || 0)
       );
@@ -790,7 +799,8 @@ onClick={() => {
       {/* 🔹 LISTA ORIGINAL */}
 <div
   className="friend"
-  onClick={() => {
+  onClickCapture={(event) => {
+    if (event.target.closest("a, button")) return;
     const friendData = {
       name: "Dannythacx",
       user: "@DannythaCx",
@@ -827,7 +837,8 @@ onClick={() => {
 {/* 🔹 Mariis♥ */}
 <div
   className="friend"
-  onClick={() => {
+  onClickCapture={(event) => {
+    if (event.target.closest("a, button")) return;
     const friendData = {
       name: "Mariis♥",
       user: "@zSemPiternAz",
@@ -1238,7 +1249,7 @@ onClick={() => {
 
             <a
               href={`https://xat.me/${
-                selectedFriend.name?.toLowerCase?.() || selectedFriend.id
+                selectedFriend.user?.replace(/^@/, "") || selectedFriend.id
               }`}
               target="_blank"
               rel="noopener noreferrer"
