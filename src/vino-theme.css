@@ -1,0 +1,471 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Exo+2:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap");
+
+:root {
+  --wine-bg: #10090b;
+  --wine-panel: #211014;
+  --wine-light: #4b0711;
+  --wine-red: #b91532;
+  --wine-pink: #e2bfc0;
+  --wine-muted: #a89598;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 18% 45%, rgb(86 8 24 / 24%), transparent 36%),
+    radial-gradient(ellipse at 85% 70%, rgb(53 5 17 / 20%), transparent 32%),
+    var(--wine-bg);
+  color: #f2e8e8;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline-color: #d8788c;
+}
+
+::selection {
+  background: #851329;
+}
+
+.page-shell {
+  width: auto;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ambient-purple {
+  background: #7b1028;
+  opacity: 0.14;
+}
+
+.ambient-blue {
+  background: #a40e2d;
+  opacity: 0.08;
+}
+
+.grid-glow {
+  display: none;
+}
+
+.topbar {
+  width: 100%;
+  height: 74px;
+  border-color: rgb(223 188 190 / 10%);
+}
+
+.wordmark {
+  color: #d8bfc0;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.23em;
+}
+
+.wordmark-mark,
+.footer-mark {
+  border-color: rgb(202 33 61 / 45%);
+  color: #e2bfc0;
+  box-shadow: inset 0 0 18px rgb(185 21 50 / 14%);
+}
+
+.topbar-note,
+.eyebrow,
+.scroll-cue,
+.section-kicker,
+.section-index,
+.profile-overline,
+.profile-facts dt,
+.photo-caption,
+.footer {
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.topbar-note {
+  color: #a89598;
+}
+
+.status-dot {
+  background: #b91532;
+  box-shadow: 0 0 12px rgb(185 21 50 / 80%);
+}
+
+.intro {
+  min-height: 0;
+  padding: clamp(52px, 8vw, 86px) 0 48px;
+}
+
+.eyebrow {
+  color: #c4a4a6;
+  letter-spacing: 0.24em;
+}
+
+.eyebrow-line {
+  background: linear-gradient(90deg, transparent, #bb7c69);
+}
+
+.intro h1 {
+  margin: 20px 0 4px;
+  background: linear-gradient(115deg, #f7e3dd 15%, #e39aa5 56%, #be3452);
+  background-clip: text;
+  color: transparent;
+  font-family: "Exo 2", "Montserrat", sans-serif;
+  font-size: clamp(3.2rem, 7vw, 5rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.08;
+  text-shadow: 0 8px 32px rgb(197 50 79 / 16%);
+  -webkit-background-clip: text;
+}
+
+.intro h1 span,
+.profile-content h2 span {
+  background: none;
+  color: inherit;
+}
+
+.intro-copy {
+  max-width: 470px;
+  color: #b6a3a5;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.actions,
+.actions.spin-active {
+  width: min(400px, 100%);
+  height: 320px;
+  margin: 31px auto 0;
+  perspective: none;
+  transform-style: preserve-3d;
+  animation: girar 14s infinite linear paused;
+}
+
+.actions.spin-active {
+  animation-play-state: running;
+}
+
+.actions:hover,
+.actions:focus-within {
+  animation-play-state: paused;
+}
+
+.page-shell .inicio-card {
+  position: absolute;
+  top: 10px;
+  left: calc(50% - 77px);
+  width: 154px;
+  height: 242px;
+  flex: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 25px;
+  background: transparent;
+  transform-style: preserve-3d;
+  -webkit-box-reflect: below 5px linear-gradient(
+    transparent 20%,
+    rgb(0 0 0 / 2%),
+    rgb(0 0 0 / 19%)
+  );
+}
+
+.page-shell .inicio-card:nth-child(1) {
+  transform: rotateY(0deg) translateZ(80px);
+}
+
+.page-shell .inicio-card:nth-child(2) {
+  transform: rotateY(180deg) translateZ(80px);
+}
+
+.page-shell .inicio-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+  border: 1px solid rgb(202 33 61 / 40%);
+  border-radius: 25px;
+  background:
+    linear-gradient(135deg, rgb(132 12 34 / 27%), rgb(20 9 13 / 88%)),
+    #140c0e;
+  box-shadow:
+    0 0 25px rgb(185 21 50 / 14%),
+    0 0 60px rgb(75 7 17 / 10%),
+    inset 0 0 30px rgb(185 21 50 / 5%);
+  backdrop-filter: blur(15px);
+  color: #f2e8e8;
+  transition: transform 400ms ease, box-shadow 400ms ease;
+}
+
+.page-shell .inicio-card-inner::after {
+  position: absolute;
+  top: -10%;
+  left: -200%;
+  width: 100%;
+  height: 160%;
+  background: linear-gradient(
+    300deg,
+    transparent 20%,
+    rgb(185 21 50 / 8%) 40%,
+    rgb(132 12 34 / 24%) 50%,
+    rgb(185 21 50 / 8%) 60%,
+    transparent 80%
+  );
+  content: "";
+  pointer-events: none;
+  transform: skewX(-10deg);
+  animation: light-sweep 5s infinite linear;
+}
+
+.page-shell .inicio-perfil .inicio-card-inner {
+  border-color: rgb(202 33 61 / 40%);
+}
+
+.page-shell .inicio-portafolio .inicio-card-inner {
+  border-color: rgb(202 33 61 / 45%);
+  background: linear-gradient(145deg, rgb(117 30 48 / 55%), rgb(32 13 19 / 91%));
+}
+
+.page-shell .inicio-circle {
+  width: 100px;
+  height: 100px;
+  border-color: rgb(202 33 61 / 55%);
+  box-shadow:
+    0 0 25px rgb(185 21 50 / 50%),
+    0 0 50px rgb(117 30 48 / 28%);
+}
+
+.page-shell .inicio-portafolio .inicio-circle {
+  border-color: rgb(222 183 143 / 45%);
+  box-shadow: 0 0 20px rgb(185 21 50 / 28%);
+}
+
+.page-shell .inicio-card-title,
+.page-shell .inicio-portafolio .inicio-card-title {
+  background-image: linear-gradient(90deg, #d8788c, #e2bfc0, #b91532, #d8788c);
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  animation: text-move 3s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-shell .inicio-card-desc {
+  max-width: calc(100% - 24px);
+  margin-top: 0;
+  color: #c9aeb1;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.page-shell .inicio-card:hover .inicio-card-inner,
+.page-shell .inicio-card:focus-visible .inicio-card-inner {
+  transform: translateY(-10px) scale(1.08);
+}
+
+.page-shell .inicio-card:hover .inicio-card-inner,
+.page-shell .inicio-card:focus-visible .inicio-card-inner {
+  box-shadow:
+    0 0 50px rgb(185 21 50 / 26%),
+    0 0 100px rgb(117 30 48 / 15%);
+}
+
+.scroll-cue {
+  gap: 8px;
+  margin-top: 28px;
+  color: #917c80;
+}
+
+.scroll-cue span {
+  background: linear-gradient(#bb7c69, transparent);
+}
+
+.profile-wrap {
+  padding: 8px 0 56px;
+}
+
+.section-kicker {
+  color: #c4a4a6;
+}
+
+.section-rule {
+  background: linear-gradient(90deg, rgb(183 87 105 / 28%), transparent);
+}
+
+.section-index {
+  color: #8b7074;
+}
+
+.profile-card {
+  grid-template-columns: 190px 1fr;
+  gap: 30px;
+  min-height: 230px;
+  padding: 24px;
+  border-color: rgb(210 154 159 / 14%);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgb(255 244 246 / 6%), transparent 42%),
+    linear-gradient(145deg, rgb(67 20 31 / 57%), rgb(20 11 14 / 92%));
+  box-shadow: inset 0 1px rgb(255 255 255 / 5%), 0 24px 70px rgb(0 0 0 / 25%);
+}
+
+.profile-photo-wrap {
+  width: 190px;
+  min-height: 0;
+  height: 190px;
+  margin-inline: auto;
+  border-color: rgb(222 183 143 / 30%);
+  border-radius: 50%;
+  background: #211014;
+  box-shadow: 0 0 0 7px rgb(91 15 27 / 20%), 0 0 32px rgb(157 15 40 / 19%);
+}
+
+.profile-photo {
+  object-position: center;
+}
+
+.profile-content h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: 0;
+}
+
+.profile-content h2 span {
+  color: #d8788c;
+}
+
+.profile-description {
+  color: #b6a3a5;
+  font-size: 1.08rem;
+}
+
+.profile-divider {
+  background: rgb(223 188 190 / 12%);
+}
+
+.profile-facts dt {
+  color: #a17d83;
+}
+
+.profile-facts dd {
+  color: #f0dfe1;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.card-corner {
+  border-color: #b54b60;
+}
+
+.footer {
+  min-height: 66px;
+  border-color: rgb(223 188 190 / 10%);
+  color: #8c7478;
+}
+
+.footer-mark {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+@media (max-width: 700px) and (hover: none) and (pointer: coarse) {
+  .topbar {
+    height: 62px;
+  }
+
+  .topbar-note {
+    font-size: 0.48rem;
+    letter-spacing: 0.12em;
+  }
+
+  .intro {
+    padding: 62px 0 34px;
+  }
+
+  .intro h1 {
+    font-size: clamp(4.25rem, 17vw, 6rem);
+  }
+
+  .intro-copy {
+    font-size: 1.12rem;
+  }
+
+  .page-shell .inicio-card {
+    top: 8px;
+    left: calc(50% - 68px);
+    width: 136px;
+    height: 214px;
+  }
+
+  .page-shell .inicio-card:nth-child(1) {
+    transform: rotateY(0deg) translateZ(70px);
+  }
+
+  .page-shell .inicio-card:nth-child(2) {
+    transform: rotateY(180deg) translateZ(70px);
+  }
+
+  .page-shell .inicio-circle {
+    width: 88px;
+    height: 88px;
+  }
+
+  .actions,
+  .actions.spin-active {
+    width: min(320px, 100%);
+    height: 270px;
+  }
+
+  .profile-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 20px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .profile-photo-wrap {
+    width: 150px;
+    min-height: 150px;
+    height: 150px;
+  }
+
+  .profile-content {
+    padding: 0;
+  }
+
+  .profile-overline,
+  .profile-facts {
+    justify-content: center;
+  }
+
+  .profile-facts {
+    gap: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-shell *,
+  .page-shell *::before,
+  .page-shell *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+  }
+}

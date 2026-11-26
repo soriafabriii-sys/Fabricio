@@ -4,8 +4,69 @@ import { motion, AnimatePresence } from "framer-motion";
 import Particles from "react-tsparticles";
 import { Howl } from "howler";
 import { Canvas, useFrame } from "@react-three/fiber";
+import "./perfil-vino.css";
 
 const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
+
+function NotificationIcon({ type }) {
+  let shape;
+
+  if (type === "👤") {
+    shape = (
+      <>
+        <circle cx="12" cy="8" r="3.2" />
+        <path d="M5.5 20c.7-3.5 3-5.3 6.5-5.3s5.8 1.8 6.5 5.3" />
+      </>
+    );
+  } else if (type === "🖼️" || type === "🖼") {
+    shape = (
+      <>
+        <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+        <circle cx="9" cy="9.5" r="1.5" />
+        <path d="m5.5 17 4.2-4 2.8 2.4 2.2-2 3.8 3.6" />
+      </>
+    );
+  } else if (type === "🌐") {
+    shape = (
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M3.8 12h16.4M12 3.5c2.2 2.3 3.2 5.1 3.2 8.5s-1 6.2-3.2 8.5c-2.2-2.3-3.2-5.1-3.2-8.5s1-6.2 3.2-8.5Z" />
+      </>
+    );
+  } else if (type === "🏠") {
+    shape = <path d="m3.5 10 8.5-7 8.5 7M5.5 8.5V20h13V8.5M9.5 20v-6h5v6" />;
+  } else if (type === "🚀") {
+    shape = (
+      <>
+        <path d="M14.5 4.5c2.1-1.6 4.1-1.8 5-1.8.1.9-.2 2.9-1.8 5l-6.2 7.1-4.1-4.1 7.1-6.2Z" />
+        <circle cx="15.8" cy="7.2" r="1.2" />
+        <path d="m7.4 11.6-3.7.7-1.2 3.1 5-.3m5.4 1.2-.7 3.7-3.1 1.2.3-5" />
+      </>
+    );
+  } else {
+    shape = (
+      <>
+        <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
+        <path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" />
+      </>
+    );
+  }
+
+  return (
+    <svg
+      className="notif-icon-svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {shape}
+    </svg>
+  );
+}
 
 export default function Perfil() {
   const tabAnimation = {
@@ -62,9 +123,9 @@ const addNotification = (text) => {
 
 
   /* 🔥 NUEVO */
-  const [showMarried, setShowMarried] = useState(false);
-   
-const [showPlaylist, setShowPlaylist] = useState(false);
+  const [isPlayerOpen, setIsPlayerOpen] = useState(true);
+
+  const [showPlaylist, setShowPlaylist] = useState(false);
 const [currentSong, setCurrentSong] = useState(4);
 const [isPlaying, setIsPlaying] = useState(true);
 const [volume, setVolume] = useState(0.8);
@@ -75,6 +136,49 @@ const [isRepeat, setIsRepeat] = useState(false);
 
 const soundRef = useRef(null);
 const rafRef = useRef(null);
+const friendsTrackRef = useRef(null);
+
+useEffect(() => {
+  const track = friendsTrackRef.current;
+  if (!track) return;
+
+  const friendCards = Array.from(track.querySelectorAll(":scope > .friend:not(.friend-copy)"));
+  friendCards.forEach((card) => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    clone.setAttribute("inert", "");
+    clone.classList.add("friend-copy");
+    track.appendChild(clone);
+  });
+
+  const updateLoopDistance = () => {
+    const trackStyle = window.getComputedStyle(track);
+    const gap = parseFloat(trackStyle.rowGap) || 0;
+    const cardsHeight = friendCards.reduce((height, card) => {
+      const style = window.getComputedStyle(card);
+      return (
+        height +
+        card.getBoundingClientRect().height +
+        (parseFloat(style.marginTop) || 0) +
+        (parseFloat(style.marginBottom) || 0)
+      );
+    }, 0);
+
+    const distance = cardsHeight + gap * Math.max(0, friendCards.length - 1);
+    track.style.setProperty("--friends-loop-offset", `${-distance}px`);
+  };
+
+  updateLoopDistance();
+  const resizeObserver = new ResizeObserver(updateLoopDistance);
+  resizeObserver.observe(track);
+  friendCards.forEach((card) => resizeObserver.observe(card));
+
+  return () => {
+    resizeObserver.disconnect();
+    track.querySelectorAll(":scope > .friend-copy").forEach((clone) => clone.remove());
+    track.style.removeProperty("--friends-loop-offset");
+  };
+}, []);
 
 const songs = [
   {
@@ -262,11 +366,9 @@ const selectSong = (index) => {
   setShowPlaylist(false);
 };
 const images = [
-  "https://xatimg.com/image/jN2YqsC7uGaf.jpg",
   "https://xatimg.com/image/9qkFRCmuGMSL.png",
-  "https://xatimg.com/image/ibSwoEavtz4T.png",
-  "https://xatimg.com/image/GzvDhkI3Hw2w.jpg",
-  "https://xatimg.com/image/XWDq7k8GtAKi.jpg"
+  "https://xatimg.com/image/PRRbU8FFTqZb.jpg",
+  "https://xatimg.com/image/GzvDhkI3Hw2w.jpg"
 ];
 
 const [active, setActive] = useState(0);
@@ -308,18 +410,17 @@ function FriendSvgChat() {
 function FriendSvgHeart() {
   return <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.5-9.5-8.6C.7 8.7 2.8 5.3 6.3 5.3c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.5 0 5.6 3.4 3.8 7.1C19.5 16.5 12 21 12 21Z"/></svg>;
 }
-const rotate = (dir) => {
-  setActive((prev) => (prev + dir + images.length) % images.length);
-};
-
 // autoplay (giro automático)
 useEffect(() => {
+  if (tab !== "galeria") return;
+
+  setActive(0);
   const interval = setInterval(() => {
     setActive((prev) => (prev + 1) % images.length);
-  }, 3000);
+  }, 20_000 / images.length);
 
   return () => clearInterval(interval);
-}, [images.length]);
+}, [tab, images.length]);
 
 function FireEffect() {
   const meshRef = useRef();
@@ -365,7 +466,9 @@ fragmentShader={`
     flame *= (1.0 - vUv.y);
 
     float fireShade = smoothstep(0.12, 0.9, flame);
-    vec3 color = mix(vec3(0.025), vec3(0.92), fireShade);
+    vec3 ember = vec3(0.24, 0.012, 0.008);
+    vec3 flameColor = mix(vec3(0.95, 0.08, 0.015), vec3(1.0, 0.58, 0.08), fireShade);
+    vec3 color = mix(ember, flameColor, fireShade);
 
     gl_FragColor = vec4(color, flame * 0.72);
   }
@@ -398,28 +501,6 @@ fragmentShader={`
   />
 </div>
 
-            <div className="status-wrap">
-
-            {/* ONLINE */}
-            <div className="status-indicator online"></div>
-            <span className="status-text">Online</span>
-
-            {/* 🔥 MARRIED HEART */}
-<div className="married-wrap">
-  <button
-    className="married-heart"
-    onClick={() => {
-      setShowMarried(true);
-      addNotification("💖 Abriste Married");
-    }}
-  >
-    ❤
-    <span className="married-tooltip">Married</span>
-  </button>
-</div>
-
-          </div>
-
 <div className="fire-container">
   <Canvas className="fire-bg">
     <FireEffect />
@@ -437,12 +518,6 @@ fragmentShader={`
 
         </div>
       </div>
-
-{/* 🔥 MODAL MARRIED PRO SVG */}
-<MarriedModalPro
-  showMarried={showMarried}
-  setShowMarried={setShowMarried}
-/>
 
       {/* 🔥 BARRA */}
       <div className="glass-bar">
@@ -581,16 +656,24 @@ onClick={() => {
 {hasUnread && <span className="notif-dot"></span>}
         </button>
 {showNotifications && (
-  <div className="notif-panel">
+  <div className="notif-panel" role="region" aria-label="Notificaciones">
     <h4>Novedades</h4>
 
-    <div className="notif-list">
-      {notifications.map((n) => (
-        <div key={n.id} className="notif-item">
-          {!n.read && <span className="notif-badge"></span>}
-          {n.text}
-        </div>
-      ))}
+    <div className="notif-list" role="list">
+      {notifications.map((n) => {
+        const [type, ...messageParts] = n.text.split(" ");
+        const message = messageParts.join(" ") || n.text;
+
+        return (
+          <div key={n.id} className="notif-item" role="listitem">
+            <span className="notif-icon">
+              <NotificationIcon type={type} />
+              {!n.read && <span className="notif-badge" />}
+            </span>
+            <span className="notif-copy">{message}</span>
+          </div>
+        );
+      })}
     </div>
   </div>
 )}
@@ -658,7 +741,7 @@ onClick={() => {
     </div>
 
       {/* 🔥 NUEVA DIVISION 3 COLUMNAS */}
-      <div className="main-layout">
+      <div className={`main-layout${isPlayerOpen ? "" : " player-collapsed"}`}>
         <div className="social-floating">
 
   <a href="https://xat.com/fondos" target="_blank" className="social-float-btn">
@@ -702,36 +785,36 @@ onClick={() => {
   <h3>Friends</h3>
 
   <div className="friends-list">
-    <div className="friends-track">
+    <div className="friends-track" ref={friendsTrackRef}>
 
       {/* 🔹 LISTA ORIGINAL */}
 <div
   className="friend"
   onClick={() => {
     const friendData = {
-      name: "Fabricio",
-      user: "@xfabriciio",
-      id: "1537898900",
-      country: "Argentina",
-      flag: "https://flagcdn.com/ar.svg",
-      phrase: "Mi Hermanita del alma 💖",
-      img: "https://xatimg.com/image/MMFJq9bmMn3S.jpg"
+      name: "Dannythacx",
+      user: "@DannythaCx",
+      id: "783767776",
+      country: "Bolivia",
+      flag: "https://flagcdn.com/bo.svg",
+      phrase: "Mi Amiga",
+      img: "https://xatimg.com/image/guwoEHBxxscj.jpg"
     };
 
     setSelectedFriend(friendData);
     addNotification(`👤 Abriste a ${friendData.name}`);
   }}
 >
-  <img src="https://xatimg.com/image/MMFJq9bmMn3S.jpg" />
+  <img src="https://xatimg.com/image/guwoEHBxxscj.jpg" />
 
   <div className="friend-info">
-    <p>Fabricio</p>
-    <span>@xfabriciio</span>
+    <p>Dannythacx♥</p>
+    <span>@DannythaCx</span>
     <div className="friend-status">Online</div>
   </div>
 
   <a
-    href="https://xat.me/xfabriciio"
+    href="https://xat.me/DannythaCx"
     target="_blank"
     className="friend-btn"
     onClick={(e) => e.stopPropagation()} // 🔥 IMPORTANTE
@@ -1046,7 +1129,7 @@ onClick={() => {
             background: { color: "transparent" },
             particles: {
               number: { value: 38 },
-              color: { value: ["#ff4dff", "#a855f7", "#ffffff"] },
+              color: { value: ["#b91532", "#e2bfc0", "#ffffff"] },
               shape: { type: "circle" },
               opacity: { value: { min: 0.15, max: 0.75 } },
               size: { value: { min: 1, max: 3 } },
@@ -1337,41 +1420,19 @@ onClick={() => {
   >
 
     <div className="carousel">
-      <button className="nav left" onClick={() => rotate(-1)}>
-        <svg width="24" height="24" fill="none">
-          <path d="M15 6l-6 6 6 6" stroke="white" strokeWidth="2"/>
-        </svg>
-      </button>
-
       <div className="coverflow">
         {images.map((img, i) => {
-          const offset = i - active;
-
           return (
             <div
               key={i}
-              className={`card ${offset === 0 ? "active" : ""}`}
-              style={{
-                transform: `
-                  translateX(${offset * 200}px)
-                  rotateY(${offset * -70}deg)
-                  scale(${offset === 0 ? 1 : 0.95})
-                `,
-                zIndex: 100 - Math.abs(offset),
-                opacity: Math.abs(offset) > 3 ? 0 : 1
-              }}
+              className={`card ${i === active ? "active" : ""}`}
+              style={{ "--card-index": (images.length - i) % images.length }}
             >
               <img src={img} alt="" />
             </div>
           );
         })}
       </div>
-
-      <button className="nav right" onClick={() => rotate(1)}>
-        <svg width="24" height="24" fill="none">
-          <path d="M9 6l6 6-6 6" stroke="white" strokeWidth="2"/>
-        </svg>
-      </button>
     </div>
 
     <div className="dots">
@@ -1563,7 +1624,27 @@ onClick={() => {
 
 {/* 🎧 REPRODUCTOR PRO */}
 <div className="player-wrapper">
+  <button
+    className="player-toggle"
+    type="button"
+    aria-label={isPlayerOpen ? "Ocultar reproductor" : "Mostrar reproductor"}
+    aria-expanded={isPlayerOpen}
+    aria-controls="music-player-panel"
+    onClick={() => setIsPlayerOpen((open) => !open)}
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d={isPlayerOpen ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"}
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+    </svg>
+  </button>
   <motion.div
+    id="music-player-panel"
     className="neon-player"
     initial={{ opacity: 0, y: 40, scale: 0.95 }}
     animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -1597,8 +1678,8 @@ onClick={() => {
         className="np-cover-ring"
         animate={{
           boxShadow: isPlaying
-            ? "0 0 35px rgba(181, 48, 255, .85), 0 0 60px rgba(40, 203, 255, .45)"
-            : "0 0 22px rgba(116, 68, 255, .45)",
+            ? "0 0 35px rgba(185, 21, 50, .85), 0 0 60px rgba(216, 120, 140, .45)"
+            : "0 0 22px rgba(185, 21, 50, .45)",
         }}
       >
         <motion.img

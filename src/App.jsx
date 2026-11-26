@@ -49,6 +49,50 @@ function App() {
     return () => window.removeEventListener("hashchange", updateRoute);
   }, []);
 
+  useEffect(() => {
+    const pageSelector =
+      route === "perfil" ? ".perfil.perfil-lock" : ".page-shell";
+
+    const updateLayoutScale = () => {
+      const page = document.querySelector(pageSelector);
+      if (!page) return;
+
+      const isTouchLayout = window.matchMedia(
+        "(hover: none) and (pointer: coarse)",
+      ).matches;
+      if (isTouchLayout) {
+        page.style.removeProperty("zoom");
+        page.style.removeProperty("width");
+        page.style.removeProperty("max-width");
+        page.style.removeProperty("margin-inline");
+        return;
+      }
+
+      const canvasWidth = route === "perfil" ? 1680 : 1200;
+      const scale = Math.min(1, document.documentElement.clientWidth / canvasWidth);
+
+      page.style.width = `${canvasWidth}px`;
+      page.style.maxWidth = "none";
+      page.style.marginInline = "auto";
+      page.style.zoom = String(scale);
+    };
+
+    updateLayoutScale();
+    const pageObserver = new MutationObserver(() => {
+      if (document.querySelector(pageSelector)) {
+        updateLayoutScale();
+        pageObserver.disconnect();
+      }
+    });
+    pageObserver.observe(document.body, { childList: true, subtree: true });
+
+    window.addEventListener("resize", updateLayoutScale);
+    return () => {
+      window.removeEventListener("resize", updateLayoutScale);
+      pageObserver.disconnect();
+    };
+  }, [route]);
+
   if (route === "perfil") {
     return (
       <Suspense fallback={null}>
@@ -164,7 +208,12 @@ function App() {
               <div>
                 <dt>UBICACIÓN</dt>
                 <dd>
-                  <span className="flag" aria-hidden="true">🇦🇷</span>
+                  <img
+                    className="flag"
+                    src="https://flagcdn.com/ar.svg"
+                    alt=""
+                    aria-hidden="true"
+                  />
                   Argentina
                 </dd>
               </div>
